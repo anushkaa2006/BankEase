@@ -1,0 +1,49 @@
+<header class="page-head">
+  <h1>Pay bills</h1>
+  <p class="muted">Pay directly from your savings account. Payments are posted to your statement immediately.</p>
+</header>
+
+<div class="columns">
+  <div class="card">
+    <h2>New payment</h2>
+    <form #form="ngForm" (ngSubmit)="submit()">
+      <label>What are you paying?
+        <select name="biller" [(ngModel)]="biller">
+          @for (b of billers; track b.name) { <option [value]="b.name">{{ b.name }}</option> }
+        </select>
+      </label>
+      <label>{{ selected.field }}
+        <input name="consumerReference" [(ngModel)]="consumerReference" required maxlength="80" autocomplete="off">
+        <small class="hint">{{ selected.hint }}</small>
+      </label>
+      <label>Amount
+        <span class="prefixed"><i>&#8377;</i>
+          <input name="amount" type="number" inputmode="decimal" [(ngModel)]="amount" required
+                 min="0.01" max="1000000" step="0.01" placeholder="0.00">
+        </span>
+      </label>
+
+      @if (message) { <p class="alert success" role="status">{{ message }}</p> }
+      @if (error) { <p class="alert error" role="alert">{{ error }}</p> }
+      <button class="primary" [disabled]="busy || form.invalid">{{ busy ? 'Paying...' : 'Pay now' }}</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Past payments</h2>
+    @for (bill of bills; track $index) {
+      <div class="row">
+        <div>
+          <strong>{{ bill.biller }}</strong>
+          <small>{{ bill.consumerReference }} &middot; {{ when(bill.createdAt) }}</small>
+        </div>
+        <div class="right">
+          <strong>{{ bill.amount | currency: 'INR' }}</strong>
+          <span class="pill ok">Paid</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty">You haven't paid any bills yet. Once you do, they'll be listed here so you can find the details later.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<header class="page-head">
+  <h1>Statement</h1>
+  <p class="muted">Your 50 most recent transactions.</p>
+</header>
+
+<div class="card">
+  <div class="toolbar">
+    <div class="segmented" role="tablist">
+      @for (f of filters; track f.key) {
+        <button type="button" [class.on]="filter === f.key" (click)="filter = f.key">{{ f.label }}</button>
+      }
+    </div>
+    <span class="search">
+      <app-icon name="search" />
+      <input type="search" [(ngModel)]="search" name="search" placeholder="Search by name or reference">
+    </span>
+  </div>
+
+  @if (loaded) {
+    <app-transaction-table [rows]="visible" [emptyText]="emptyText" />
+  } @else {
+    <div class="skeleton" style="height: 200px"></div>
+  }
+</div>

@@ -1,0 +1,52 @@
+@if (data) {
+  <header class="page-head">
+    <h1>{{ greeting }}, {{ firstName(data.fullName) }}</h1>
+    <p class="muted">Here's how your money looks today.</p>
+  </header>
+
+  <div class="card balance">
+    <div>
+      <span class="label">{{ data.accountType }}</span>
+      <strong class="amount">{{ data.balance | currency: 'INR' }}</strong>
+      <span class="label">Available balance</span>
+    </div>
+    <div class="account-chip">
+      <span>Account number</span>
+      <strong>{{ account(data.accountNumber) }}</strong>
+      <button type="button" (click)="copyAccount()">
+        <app-icon [name]="copied ? 'check' : 'copy'" /> {{ copied ? 'Copied' : 'Copy' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat">
+      <span class="txn-icon in"><app-icon name="in" /></span>
+      <div><small>Money in &middot; {{ month }}</small><strong>{{ data.moneyInThisMonth | currency: 'INR' }}</strong></div>
+    </div>
+    <div class="card stat">
+      <span class="txn-icon"><app-icon name="out" /></span>
+      <div><small>Money out &middot; {{ month }}</small><strong>{{ data.moneyOutThisMonth | currency: 'INR' }}</strong></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="card action" routerLink="/transfer"><app-icon name="send" /><strong>Send money</strong><small>To any BankEase account</small></a>
+    <a class="card action" routerLink="/bills"><app-icon name="bill" /><strong>Pay a bill</strong><small>Utilities, mobile, cards</small></a>
+    <a class="card action" routerLink="/loans"><app-icon name="loan" /><strong>Get a loan</strong><small>Check your EMI first</small></a>
+    <a class="card action" routerLink="/investments"><app-icon name="growth" /><strong>Grow savings</strong><small>Deposits and funds</small></a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Recent activity</h2>
+      <a class="link" routerLink="/transactions">View full statement</a>
+    </div>
+    <app-transaction-table [rows]="data.recentTransactions" />
+  </div>
+} @else if (failed) {
+  <p class="alert error">We couldn't load your account just now. Please refresh the page in a moment.</p>
+} @else {
+  <div class="skeleton" style="height: 120px"></div>
+  <div class="skeleton" style="height: 260px; margin-top: 18px"></div>
+}

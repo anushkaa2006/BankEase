@@ -1,0 +1,61 @@
+<header class="page-head">
+  <h1>Send money</h1>
+  <p class="muted">Transfers to other BankEase accounts reach them straight away.</p>
+</header>
+
+<div class="card narrow">
+  @if (receipt) {
+    <div class="receipt">
+      <span class="big-tick">&#10003;</span>
+      <h2>{{ receipt.amount | currency: 'INR' }} sent</h2>
+      <p>to <strong>{{ receipt.recipientName }}</strong></p>
+      <p class="muted">Reference {{ receipt.reference }}</p>
+      <div class="btn-row">
+        <button class="primary" type="button" (click)="another()">Send another</button>
+        <a class="secondary" routerLink="/transactions">View statement</a>
+      </div>
+    </div>
+  } @else {
+    <p class="balance-line">Available balance <strong>{{ balance | currency: 'INR' }}</strong></p>
+
+    <form #form="ngForm" (ngSubmit)="review()">
+      <label>Recipient's account number
+        <input name="recipientAccount" [(ngModel)]="recipientAccount" required
+               autocomplete="off" placeholder="BE followed by 10 digits">
+      </label>
+      <label>Amount
+        <span class="prefixed"><i>&#8377;</i>
+          <input name="amount" type="number" inputmode="decimal" [(ngModel)]="amount" required
+                 min="0.01" max="1000000" step="0.01" placeholder="0.00">
+        </span>
+        <small class="hint">Up to &#8377;10,00,000 per transfer</small>
+      </label>
+      <label>Message <span class="optional">(optional)</span>
+        <input name="note" [(ngModel)]="note" maxlength="100" placeholder="e.g. Rent for December">
+      </label>
+
+      @if (error) { <p class="alert error" role="alert">{{ error }}</p> }
+      <button class="primary" [disabled]="form.invalid">Review transfer</button>
+    </form>
+  }
+</div>
+
+@if (reviewing) {
+  <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="dialog">
+      <h2 id="confirm-title">Confirm your transfer</h2>
+      <dl>
+        <dt>Amount</dt><dd class="strong">{{ amount | currency: 'INR' }}</dd>
+        <dt>To account</dt><dd>{{ recipientAccount.trim().toUpperCase() }}</dd>
+        @if (note) { <dt>Message</dt><dd>{{ note }}</dd> }
+      </dl>
+      <p class="muted">Transfers can't be reversed once sent, so please double-check the account number.</p>
+      <div class="btn-row">
+        <button class="secondary" type="button" (click)="reviewing = false" [disabled]="busy">Go back</button>
+        <button class="primary" type="button" (click)="confirm()" [disabled]="busy">
+          {{ busy ? 'Sending...' : 'Confirm and send' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

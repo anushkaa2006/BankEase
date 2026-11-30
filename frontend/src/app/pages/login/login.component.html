@@ -1,0 +1,61 @@
+<div class="auth-page">
+  <section class="auth-hero">
+    <div class="brand light"><span class="logo">B</span> BankEase</div>
+    <div>
+      <h1>Banking that keeps up with your day.</h1>
+      <p>Move money, settle bills and track your spending from one simple place, any time you need it.</p>
+      <ul class="ticks">
+        <li><app-icon name="check" /> Instant transfers between BankEase accounts</li>
+        <li><app-icon name="check" /> Pay electricity, mobile, broadband and more</li>
+        <li><app-icon name="check" /> Apply for a loan in under a minute</li>
+      </ul>
+    </div>
+    <small>&copy; BankEase</small>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>{{ isRegister ? 'Open your account' : 'Welcome back' }}</h2>
+      <p class="muted">
+        {{ isRegister ? 'It takes about a minute. No paperwork needed.' : 'Sign in to see your accounts.' }}
+      </p>
+
+      <form #form="ngForm" (ngSubmit)="submit()">
+        @if (isRegister) {
+          <label>Full name
+            <input name="fullName" [(ngModel)]="fullName" required maxlength="100"
+                   autocomplete="name" placeholder="As it appears on your ID">
+          </label>
+        }
+        <label>Email address
+          <input name="email" type="email" [(ngModel)]="email" required email
+                 autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>Password
+          <span class="password-field">
+            <input name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password"
+                   required minlength="8" maxlength="72"
+                   [autocomplete]="isRegister ? 'new-password' : 'current-password'"
+                   [placeholder]="isRegister ? 'At least 8 characters' : 'Your password'">
+            <button type="button" class="icon-btn" (click)="showPassword = !showPassword"
+                    [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+              <app-icon name="eye" />
+            </button>
+          </span>
+        </label>
+
+        @if (error) { <p class="alert error" role="alert">{{ error }}</p> }
+        <button class="primary" [disabled]="busy || form.invalid">
+          {{ busy ? 'Please wait...' : isRegister ? 'Create my account' : 'Sign in' }}
+        </button>
+      </form>
+
+      <p class="switch">
+        {{ isRegister ? 'Already have an account?' : 'New to BankEase?' }}
+        <button class="link" type="button" (click)="toggleMode()">
+          {{ isRegister ? 'Sign in' : 'Open an account' }}
+        </button>
+      </p>
+    </div>
+  </section>
+</div>

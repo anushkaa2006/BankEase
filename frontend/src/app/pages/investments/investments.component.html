@@ -1,0 +1,29 @@
+<header class="page-head">
+  <h1>Invest</h1>
+  <p class="muted">Put your savings to work. Visit your nearest branch or call our support line to start any of these.</p>
+</header>
+
+<div class="products">
+  @for (p of products; track p.name) {
+    <article class="card product">
+      <div class="product-top">
+        <span class="tag">{{ p.category }}</span>
+        <span class="pill risk-{{ riskClass(p.risk) }}">{{ p.risk }} risk</span>
+      </div>
+      <h2>{{ p.name }}</h2>
+      <p class="rate">{{ p.rate }}</p>
+      <p class="muted">{{ p.description }}</p>
+      <dl>
+        <dt>Start with</dt><dd>{{ p.minimum }}</dd>
+        <dt>Duration</dt><dd>{{ p.tenure }}</dd>
+      </dl>
+    </article>
+  } @empty {
+    @if (loaded) { <p class="empty">We couldn't load investment options right now. Please try again shortly.</p> }
+  }
+</div>
+
+<p class="muted small">
+  Deposit rates are subject to change. Mutual fund investments are subject to market risks; please read all
+  scheme documents carefully before investing. Past performance does not guarantee future returns.
+</p>

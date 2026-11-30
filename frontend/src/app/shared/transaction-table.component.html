@@ -1,0 +1,23 @@
+@if (rows.length) {
+  <ul class="txn-list">
+    @for (t of rows; track t.reference) {
+      <li class="txn">
+        <span class="txn-icon" [class.in]="isCredit(t.type)">
+          <app-icon [name]="isCredit(t.type) ? 'in' : t.type === 'BILL_PAYMENT' ? 'bill' : 'out'" />
+        </span>
+        <div class="txn-main">
+          <strong>{{ t.description }}</strong>
+          <small>{{ when(t.createdAt) }} &middot; Ref {{ t.reference }}</small>
+        </div>
+        <div class="txn-amount">
+          <strong [class.credit]="isCredit(t.type)">
+            {{ isCredit(t.type) ? '+' : '−' }}{{ t.amount | currency: 'INR' }}
+          </strong>
+          <small>Balance {{ t.balanceAfter | currency: 'INR' }}</small>
+        </div>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="empty">{{ emptyText }}</p>
+}

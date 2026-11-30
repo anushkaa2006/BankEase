@@ -1,0 +1,64 @@
+<header class="page-head">
+  <h1>Loans</h1>
+  <p class="muted">See what your monthly instalment could look like, then apply when you're ready.</p>
+</header>
+
+<div class="columns">
+  <div class="card">
+    <h2>Apply for a loan</h2>
+    <form #form="ngForm" (ngSubmit)="submit()">
+      <label>Type of loan
+        <select name="loanType" [(ngModel)]="loanType">
+          @for (type of loanTypes; track type) { <option [value]="type">{{ type }}</option> }
+        </select>
+      </label>
+      <label>How much do you need?
+        <span class="prefixed"><i>&#8377;</i>
+          <input name="amount" type="number" inputmode="numeric" [(ngModel)]="amount" required min="1000" max="5000000">
+        </span>
+        <small class="hint">Between &#8377;1,000 and &#8377;50,00,000</small>
+      </label>
+      <label>Repay over
+        <select name="tenureMonths" [(ngModel)]="tenureMonths">
+          @for (m of tenures; track m) { <option [ngValue]="m">{{ tenureText(m) }}</option> }
+        </select>
+      </label>
+
+      @if (emi !== null) {
+        <div class="estimate">
+          <span>Estimated monthly instalment</span>
+          <strong>{{ emi | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+          <small>
+            at {{ rate }}% p.a. &middot; total interest about {{ totalInterest | currency: 'INR' : 'symbol' : '1.0-0' }}.
+            Your final rate depends on your profile.
+          </small>
+        </div>
+      }
+
+      @if (message) { <p class="alert success" role="status">{{ message }}</p> }
+      @if (error) { <p class="alert error" role="alert">{{ error }}</p> }
+      <button class="primary" [disabled]="busy || form.invalid">{{ busy ? 'Submitting...' : 'Submit application' }}</button>
+    </form>
+    <p class="muted small">Applying doesn't guarantee approval. Approval depends on our credit assessment.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your applications</h2>
+    @for (loan of loans; track $index) {
+      <div class="row">
+        <div>
+          <strong>{{ loan.loanType }}</strong>
+          <small>
+            Applied {{ when(loan.createdAt) }}@if (loan.tenureMonths) { &middot; {{ tenureText(loan.tenureMonths) }} }
+          </small>
+        </div>
+        <div class="right">
+          <strong>{{ loan.amount | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+          <span class="pill">{{ statusLabel(loan.status) }}</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty">No applications yet. Use the form to check an instalment and apply.</p>
+    }
+  </div>
+</div>
